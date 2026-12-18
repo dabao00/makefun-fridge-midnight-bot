@@ -1,10 +1,12 @@
 const ENTRY = "Midnight fridge law: anything eaten standing up with the door open and the lights off never happened, which is why I scooped frosting with a carrot — plausible deniability.";
-// Gate guard: the entry must be one non-blank line within the 280-char cap.
+// Gate guard: the entry must be one non-blank line within the 280-char cap,
+// with no double spaces and no control characters.
 if (
   ENTRY.length === 0 ||
   ENTRY.length > 280 ||
   ENTRY !== ENTRY.trim() ||
-  /[\n\r\t]/.test(ENTRY)
+  ENTRY.includes("  ") ||
+  /[\n\r\t\x00-\x1f\x7f]/.test(ENTRY)
 ) {
   console.error("entry failed the gate guard");
   process.exit(1);
